@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="google" content="notranslate">
+    <title>Jessica 💕Sayanggg</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES (DARK & LIGHT MODE) --- */
+        :root {
+            --bg-base: #050505; --text-main: #ffffff; --text-sub: #aaaaaa;
+            --glass-bg: rgba(20, 20, 25, 0.55); --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255,255,255,0.2);
+            --neon-pink: #ff007f; --neon-pink-glow: rgba(255, 0, 127, 0.6);
+            --medis-cyan: #00f2ff; --medis-green: #00ff88; --ekg-color: #00f2ff;
+            --btn-glass: rgba(255, 255, 255, 0.08); --quote-bg: rgba(0, 0, 0, 0.35);
+            --blob-1: #ff007f; --blob-2: #00f2ff; --blob-3: #8a2be2;
+        }
+
+        [data-theme="light"] {
+            --bg-base: #f0f2f5; --text-main: #1e293b; --text-sub: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.55); --glass-border: rgba(255, 255, 255, 0.8);
+            --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), inset 0 1px 2px rgba(255,255,255,0.8);
+            --neon-pink: #d81b60; --neon-pink-glow: rgba(190, 24, 93, 0.3);
+            --medis-cyan: #0891b2; --medis-green: #15803d; --ekg-color: #0891b2;
+            --btn-glass: rgba(255, 255, 255, 0.7); --quote-bg: rgba(255, 255, 255, 0.5);
+            --blob-1: rgba(216, 27, 96, 0.5); --blob-2: rgba(8, 145, 178, 0.5); --blob-3: rgba(138, 43, 226, 0.3);
+        }
+
+        /* LOW BATTERY & MOOD SYNC */
+        body.low-battery { --blob-1: #1a0033; --blob-2: #000033; --blob-3: #1a001a; --glass-bg: rgba(10, 10, 15, 0.8); }
+        [data-theme="light"] body.low-battery { --blob-1: rgba(0,0,0,0.1); --blob-2: rgba(0,0,0,0.1); --blob-3: rgba(0,0,0,0.1); }
+        
+        body.mood-anxious { --blob-1: #4b0082; --blob-2: #0000ff; --blob-3: #483d8b; }
+        body.mood-tired { --blob-1: #ff8c00; --blob-2: #ff4500; --blob-3: #daa520; }
+        [data-theme="light"] body.mood-anxious { --blob-1: rgba(75, 0, 130, 0.4); --blob-2: rgba(0, 0, 255, 0.3); --blob-3: rgba(72, 61, 139, 0.3); }
+        [data-theme="light"] body.mood-tired { --blob-1: rgba(255, 140, 0, 0.4); --blob-2: rgba(255, 69, 0, 0.3); --blob-3: rgba(218, 165, 32, 0.3); }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-base); display: flex; justify-content: center; align-items: center; min-height: 100vh; color: var(--text-main); overflow-x: hidden; padding: 80px 20px 40px 20px; transition: background 0.8s ease, color 0.4s ease; -webkit-tap-highlight-color: transparent; }
+        
+        /* Aurora Background */
+        #ambient-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; overflow: hidden; z-index: 0; pointer-events: none; transition: opacity 1s; }
+        .color-blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.6; animation: floatBlob 20s infinite alternate ease-in-out; transition: background 1.5s ease; will-change: transform; }
+        .blob-1 { background: var(--blob-1); width: 350px; height: 350px; top: -10%; left: -10%; animation-delay: 0s; }
+        .blob-2 { background: var(--blob-2); width: 450px; height: 450px; bottom: -20%; right: -10%; animation-delay: -5s; }
+        .blob-3 { background: var(--blob-3); width: 300px; height: 300px; top: 30%; left: 30%; animation-delay: -10s; }
+        @keyframes floatBlob { 0% { transform: translate(0, 0) scale(1) rotate(0deg); } 50% { transform: translate(10vw, 15vh) scale(1.2) rotate(180deg); } 100% { transform: translate(-10vw, 5vh) scale(0.9) rotate(360deg); } }
+        body.low-battery .color-blob { animation-duration: 40s; opacity: 0.3; }
+
+        /* SHOOTING STARS */
+        .shooting-star { position: absolute; top: -50px; right: -50px; width: 120px; height: 2px; background: linear-gradient(90deg, rgba(255,255,255,1), transparent); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+        .star-1 { animation: shoot 18s linear infinite; animation-delay: 5s; }
+        .star-2 { animation: shoot 25s linear infinite; animation-delay: 15s; top: 10%; right: -20%; width: 150px; }
+        .star-3 { animation: shoot 20s linear infinite; animation-delay: 22s; top: 30%; right: -10%; }
+        @keyframes shoot { 0% { transform: translate(0, 0) rotate(-45deg); opacity: 1; } 5% { transform: translate(-100vw, 100vh) rotate(-45deg); opacity: 0; } 100% { opacity: 0; } }
+
+        /* CURSOR SPARKLE TRAIL & EMOJIS */
+        .cursor-sparkle { position: fixed; pointer-events: none; z-index: 9999; font-size: 14px; animation: sparkleFade 1s linear forwards; }
+        @keyframes sparkleFade { 0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(-50%, -20px) scale(0) rotate(180deg); opacity: 0; } }
+        .sparkle { position: fixed; pointer-events: none; z-index: 10000; animation: sparkleAnim 1s forwards; }
+        @keyframes sparkleAnim { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+        .floating-emoji { position: fixed; bottom: -30px; font-size: 30px; pointer-events: none; z-index: 9999; animation: floatUpEmoji 4s ease-in forwards; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2)); }
+        @keyframes floatUpEmoji { 0% { transform: translateY(0) scale(0.5); opacity: 0; } 10% { opacity: 1; transform: scale(1.2); } 100% { transform: translateY(-100vh) scale(1.5) rotate(15deg); opacity: 0; } }
+        .emoji-explosion { position: fixed; font-size: 45px; pointer-events: none; z-index: 9999; animation: explode 2.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
+        @keyframes explode { 0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(1.8) rotate(var(--rot)); opacity: 0; } }
+
+        /* Lock Screen */
+        #lock-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-base); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: opacity 0.5s ease; }
+        .fingerprint-container { position: relative; width: 140px; height: 140px; display: flex; justify-content: center; align-items: center; margin-bottom: 30px; }
+        .fingerprint { font-size: 80px; cursor: pointer; filter: drop-shadow(0 0 25px var(--neon-pink-glow)); transition: 0.2s; }
+        .scan-ring { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--neon-pink); border-bottom-color: var(--medis-cyan); animation: spinRing 1.5s infinite linear; opacity: 0; pointer-events: none; }
+        .scan-progress { position: absolute; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle, var(--neon-pink-glow) 0%, transparent 60%); transform: scale(0); transition: transform 0.1s; }
+        .laser-line { position: absolute; top: 0; left: 15%; width: 70%; height: 3px; background: var(--neon-pink); box-shadow: 0 0 15px var(--neon-pink); z-index: 10; opacity: 0; animation: scanLaser 1.5s infinite alternate ease-in-out; }
+        @keyframes spinRing { 100% { transform: rotate(360deg); } }
+        @keyframes scanLaser { 0% { top: 15%; } 100% { top: 85%; } }
+        .scan-title { font-size: 18px; letter-spacing: 5px; font-weight: 800; color: var(--text-main); margin-bottom: 8px; text-transform: uppercase; }
+        #scan-hint { font-size: 12px; color: var(--neon-pink); opacity: 0.8; font-weight: 600; }
+
+        /* Cinematic Welcome Screen */
+        #cinematic-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-base); z-index: 9998; display: none; justify-content: center; align-items: center; text-align: center; opacity: 0; transition: opacity 1s ease; }
+        #cinematic-text { font-size: 16px; font-weight: 400; color: var(--text-main); font-style: italic; opacity: 0; transform: translateY(20px); transition: all 1.5s ease; padding: 20px; }
+
+        /* Card Setup (3D PRESERVE FOR PARALLAX) */
+        .card-perspective { width: 100%; max-width: 420px; z-index: 10; margin: auto; perspective: 1500px; display: none; opacity: 0; transition: opacity 1s ease; }
+        .card { background: var(--glass-bg); backdrop-filter: blur(35px); -webkit-backdrop-filter: blur(35px); border-radius: 40px; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); position: relative; transition: all 0.4s; transform-style: preserve-3d; }
+        .glare-wrapper { position: absolute; top:0; left:0; width:100%; height:100%; border-radius: 40px; overflow: hidden; pointer-events: none; z-index: 1; }
+        .card-glare { position: absolute; top: 0; left: 0; width: 200%; height: 200%; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2), transparent 60%); transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s; mix-blend-mode: overlay;}
+        .card-inner { padding: 40px 30px; position: relative; z-index: 2; transform-style: preserve-3d; }
+
+        /* HUD & Heartbeat */
+        .med-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--glass-border); transition: border-color 0.4s;}
+        .heartbeat-btn { cursor: pointer; transition: 0.2s; position: relative; }
+        .heartbeat-btn:active { transform: scale(0.9); }
+        .med-val { font-size: 20px; font-weight: 800; font-family: 'Courier New', monospace; color: var(--medis-cyan); transition: color 0.4s;}
+        .med-label { font-size: 9px; color: var(--text-sub); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; transition: color 0.4s;}
+        .heartbeat-hint { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 8px; color: var(--neon-pink); white-space: nowrap; opacity: 0; transition: 0.3s; font-weight: 600; letter-spacing: 1px;}
+        .heartbeat-btn:hover .heartbeat-hint { opacity: 1; }
+
+        /* Profile Section */
+        .parallax-target { transform: translateZ(50px); transition: transform 0.1s ease-out; }
+        .profile-section { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; gap: 10px; }
+        .img-frame { width: 130px; height: 130px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, var(--neon-pink), var(--medis-cyan)); box-shadow: 0 10px 40px var(--neon-pink-glow); cursor: pointer; transition: 0.3s;}
+        .img-frame:active { transform: scale(0.95); }
+        .img-jessica { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid var(--bg-base); transition: opacity 0.5s ease, border-color 0.4s; }
+        .greeting-text { text-align: center; font-size: 18px; font-weight: 800; color: var(--neon-pink); letter-spacing: 0.5px; transition: color 0.4s;}
+        .care-text { font-size: 11px; color: var(--text-sub); font-style: italic; text-align: center; line-height: 1.4; padding: 0 15px; transition: color 0.4s;}
+
+        /* Battery Social */
+        .battery-container { width: 100%; max-width: 220px; margin: 15px auto 25px auto; }
+        .battery-label { font-size: 9px; color: var(--text-sub); display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
+        .battery-slider { -webkit-appearance: none; width: 100%; height: 5px; background: var(--btn-glass); border-radius: 5px; outline: none; border: 1px solid var(--glass-border); transition: 0.3s;}
+        .battery-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--neon-pink); cursor: pointer; border: 2px solid white; box-shadow: 0 0 10px var(--neon-pink-glow); }
+
+        /* Quote Box */
+        .quote-box { background: var(--quote-bg); border-radius: 20px; padding: 20px; margin-bottom: 25px; border-left: 4px solid var(--neon-pink); transform: translateZ(30px); transition: background 0.4s;}
+        #quote-text { font-size: 12.5px; color: var(--text-main); font-style: italic; line-height: 1.6; font-weight: 500; transition: color 0.4s;}
+
+        /* Mood Row */
+        .mood-row { display: flex; background: var(--btn-glass); border-radius: 20px; padding: 5px; margin-bottom: 20px; border: 1px solid var(--glass-border); gap: 5px; transform: translateZ(20px); transition: background 0.4s, border-color 0.4s;}
+        .btn-mood { flex: 1; background: transparent; border: none; border-radius: 15px; color: var(--text-sub); font-size: 11px; padding: 10px 0; cursor: pointer; font-weight: 600; transition: 0.3s;}
+        .btn-mood.active { background: var(--text-main); color: var(--bg-base); }
+
+        /* BREATHING GUIDE */
+        #breathe-guide { display: none; text-align: center; color: var(--medis-cyan); font-size: 12.5px; font-weight: 600; font-style: italic; margin-bottom: 20px; transform: translateZ(20px); letter-spacing: 0.5px;}
+
+        /* GRID ACTIONS (3-3-1) */
+        .grid-actions-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; transform: translateZ(20px);}
+        .grid-actions-mid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; transform: translateZ(20px);}
+        .grid-actions-bottom { display: grid; grid-template-columns: 1fr; gap: 8px; transform: translateZ(20px);}
+        
+        .btn-act { border-radius: 18px; border: none; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 4px; position: relative; overflow: hidden; }
+        .btn-act:active { transform: scale(0.95); }
+        .btn-act-small { padding: 12px 2px; font-size: 11px; background: var(--btn-glass); color: var(--text-main); border: 1px solid var(--glass-border); }
+        .btn-act-large { padding: 15px 10px; font-size: 12.5px; }
+        
+        .btn-surat { background: var(--btn-glass); color: var(--text-main); border: 1px solid var(--glass-border); }
+        .btn-dunia { background: rgba(0, 255, 136, 0.1); color: var(--medis-green); border: 1px solid rgba(0, 255, 136, 0.3); }
+        .btn-bakar { background: rgba(255, 69, 0, 0.1); color: #ff4500; border: 1px solid rgba(255, 69, 0, 0.3); } 
+        
+        .btn-peluk { background: linear-gradient(135deg, var(--neon-pink), #ff4081); color: #fff; box-shadow: 0 10px 20px var(--neon-pink-glow); user-select: none; -webkit-user-select: none; transition: background 0.4s;}
+        .hug-fill { position: absolute; left: 0; bottom: 0; width: 100%; height: 0%; background: rgba(255,255,255,0.3); transition: height 0.05s linear; z-index: 1; }
+
+        /* Halaman Surat Transisi */
+        #halaman-1 { transition: opacity 0.4s ease; transform-style: preserve-3d;}
+        #halaman-1.fade-out { opacity: 0; pointer-events: none; display: none; }
+        #halaman-2 { display: none; opacity: 0; transition: opacity 0.5s ease; text-align: center; transform: translateZ(30px);}
+        #halaman-2.active { display: block; opacity: 1; }
+        
+        .prime-badge { display: inline-block; background: rgba(255, 215, 0, 0.15); border: 1px solid rgba(255, 215, 0, 0.5); color: #e6b800; font-size: 11px; font-weight: 800; padding: 8px 25px; border-radius: 30px; letter-spacing: 2px; margin-bottom: 25px;}
+        .scrollable-text { max-height: 250px; overflow-y: auto; padding-right: 15px; margin-bottom: 20px; color: var(--text-main); font-size: 13px; line-height: 1.7; text-align: left; }
+        #typewriter-text { font-weight: 700; color: var(--neon-pink); display: block; min-height: 20px;}
+        textarea { width: 100%; height: 90px; border-radius: 18px; border: 1px solid var(--glass-border); padding: 15px; margin-bottom: 10px; font-family: inherit; font-size: 12.5px; color: var(--text-main); resize: none; outline: none; background: var(--btn-glass); transition: 0.3s;}
+        textarea:focus { border-color: var(--neon-pink); }
+        .btn-males { display: block; width: 100%; background: transparent; border: 1px dashed var(--glass-border); color: var(--text-sub); padding: 10px; border-radius: 15px; font-size: 11px; margin-bottom: 15px; cursor: pointer; transition: 0.2s;}
+        .btn-males:active { background: var(--glass-bg); transform: scale(0.98); }
+        .btn-wa { display: flex; width: 100%; background: rgba(37, 211, 102, 0.15); border: 1px solid #25D366; color: #25D366; text-decoration: none; padding: 15px; border-radius: 20px; justify-content: center; align-items: center; font-weight: 700; font-size: 13px; margin-bottom: 10px; transition: 0.2s;}
+        .btn-wa:active { transform: scale(0.95); }
+        .btn-back { display: block; background: transparent; color: var(--text-sub); border: none; padding: 12px; width: 100%; cursor: pointer; font-size: 12.5px; font-weight: 700; transition: 0.2s; }
+
+        /* Scratch Card */
+        .scratch-container { position: relative; width: 100%; height: 160px; border-radius: 20px; overflow: hidden; margin-top: 15px; background: var(--quote-bg); box-shadow: inset 0 5px 15px rgba(0,0,0,0.3);}
+        .scratch-text { position: absolute; top:0; left:0; width:100%; height:100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; font-size: 14px; color: var(--neon-pink); font-weight: 600; font-style: italic; }
+        #scratch-canvas { position: absolute; top:0; left:0; width:100%; height:100%; z-index: 2; cursor: pointer; }
+
+        /* Progress Bar Animasi Baca Surat */
+        #charge-bar-container { opacity: 0; height: 0; overflow: hidden; transition: 0.3s; margin-top: 5px; }
+        .wave-case { width: 100%; height: 14px; background: rgba(0,0,0,0.2); border-radius: 7px; overflow: hidden; border: 1px solid var(--glass-border); }
+        .wave-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--medis-cyan), var(--neon-pink)); transition: width 0.1s linear; }
+
+        /* Control Tema, Musik, BRANKAS, & TAROT (NEW) */
+        .top-controls { position: absolute; top: 30px; left: 0; width: 100%; padding: 0 30px; z-index: 1000; display: flex; justify-content: space-between; align-items: center; pointer-events: none;}
+        .top-left-controls { display: flex; gap: 10px; pointer-events: auto;}
+        .top-right-controls { display: flex; gap: 8px; pointer-events: auto;}
+        
+        .ctrl-btn { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 50%; width: 45px; height: 45px; display: flex; justify-content: center; align-items: center; cursor: pointer; backdrop-filter: blur(15px); color: var(--text-main); font-size: 18px; transition: 0.2s;}
+        .ctrl-btn:active { transform: scale(0.9); }
+        
+        .music-pill { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 30px; padding: 6px 16px; display: flex; align-items: center; gap: 8px; cursor: pointer; backdrop-filter: blur(15px); transition: 0.2s; }
+        .music-pill:active { transform: scale(0.95); }
+        .music-text { font-size: 10px; font-weight: 600; color: var(--text-main); display: flex; flex-direction: column; }
+
+        /* FLOATING SIDE BUTTONS (HIBERNASI & PING) */
+        .floating-side-btn { position: fixed; bottom: 30px; width: 45px; height: 45px; border-radius: 50%; background: var(--glass-bg); border: 1px solid var(--glass-border); display: flex; justify-content: center; align-items: center; font-size: 20px; cursor: pointer; z-index: 1000; backdrop-filter: blur(15px); box-shadow: var(--glass-shadow); transition: 0.3s; color: var(--text-main); }
+        .floating-side-btn:active { transform: scale(0.9); }
+
+        /* Modals & Toast */
+        .toast-popup { position: fixed; top: 30px; left: 50%; transform: translateX(-50%) translateY(-150px); background: linear-gradient(135deg, var(--neon-pink), #e11d48); color: #ffffff; font-size: 11.5px; font-weight: 500; padding: 12px 22px; border-radius: 30px; z-index: 10000; transition: 0.4s; white-space: nowrap; box-shadow: 0 10px 25px rgba(225, 29, 72, 0.3); pointer-events: none; }
+        .toast-show { transform: translateX(-50%) translateY(0); }
+        .full-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 9999; display: none; justify-content: center; align-items: center; flex-direction: column; backdrop-filter: blur(15px); opacity: 0; transition: opacity 0.3s; text-align: center; padding: 20px; }
+        .alasan-card { background: var(--glass-bg); border: 1px solid var(--neon-pink); border-radius: 25px; padding: 30px 25px; width: 100%; max-width: 320px; box-shadow: 0 0 30px var(--neon-pink-glow); transform: scale(0.8); transition: transform 0.4s;}
+        .alasan-card.show { transform: scale(1); }
+        .close-btn { margin-top: 25px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 12px 30px; border-radius: 30px; cursor: pointer; font-size: 12px; transition: 0.2s;}
+        .close-btn:active { transform: scale(0.9); }
+        #hug-glow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, var(--neon-pink-glow) 0%, transparent 100%); opacity: 0; pointer-events: none; z-index: 100; transition: 0.4s; }
+
+        /* BURN ANIMATION CSS */
+        .burn-effect { animation: burnAway 2.5s ease-in forwards; pointer-events: none; }
+        @keyframes burnAway {
+            0% { opacity: 1; filter: blur(0px); transform: translateY(0) scale(1); color: #ff4500; text-shadow: 0 0 10px #ff0000; }
+            100% { opacity: 0; filter: blur(15px); transform: translateY(-40px) scale(0.8); color: #333; text-shadow: none; }
+        }
+        .btn-api { background: linear-gradient(135deg, #ff4500, #ff0000); color: #fff; border: none; padding: 12px; border-radius: 18px; width: 100%; font-weight: 700; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4); margin-top: 10px; transition: 0.2s;}
+        .btn-api:active { transform: scale(0.95); }
+
+        /* --- TAROT CARD CSS (NEW) --- */
+        .tarot-wrapper { width: 100%; height: 260px; perspective: 1000px; margin-bottom: 10px; -webkit-tap-highlight-color: transparent;}
+        .tarot-inner { width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; position: relative; }
+        .tarot-inner.flipped { transform: rotateY(180deg); }
+        .tarot-front, .tarot-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 25px; padding: 25px; background: var(--glass-bg); backdrop-filter: blur(15px); text-align: center; }
+        .tarot-front { border: 1px solid var(--neon-pink); box-shadow: 0 0 30px var(--neon-pink-glow); cursor: pointer; }
+        .tarot-back { transform: rotateY(180deg); border: 1px solid var(--medis-cyan); box-shadow: 0 0 30px rgba(0, 242, 255, 0.4); }
+    </style>
+</head>
+<body>
+
+<div id="ambient-bg">
+    <div class="color-blob blob-1"></div>
+    <div class="color-blob blob-2"></div>
+    <div class="color-blob blob-3"></div>
+    <div class="shooting-star star-1"></div>
+    <div class="shooting-star star-2"></div>
+    <div class="shooting-star star-3"></div>
+</div>
+
+<div id="toast-alert" class="toast-popup"></div>
+
+<div class="floating-side-btn" style="left: 20px;" onclick="sendPing()" title="Cubitan Virtual">🤏</div>
+<div class="floating-side-btn" style="right: 20px;" onclick="goHibernasi()" title="Mode Hibernasi">⛺</div>
+
+<div class="top-controls">
+    <div class="top-left-controls">
+        <div class="ctrl-btn" onclick="toggleTheme()" title="Ganti Tema">🌓</div>
+        <div class="ctrl-btn" onclick="openBrankas()" title="Jurnal Brankas Rahasia">🔒</div>
+        <div class="ctrl-btn" onclick="openTarot()" title="Kartu Semesta">🃏</div>
+    </div>
+    <div class="top-right-controls">
+        <div class="music-pill" onclick="toggleMusic()">
+            <div style="font-size: 14px;" id="m-icon">🎵</div>
+            <div class="music-text">
+                <span id="m-title">Monokrom - Tulus 🎵</span>
+                <span id="m-status" style="font-size:8px; font-weight:400; color:var(--text-sub)">Tap to play</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="lock-screen">
+    <div class="fingerprint-container" id="fp-btn">
+        <div class="scan-progress" id="scan-prog"></div>
+        <div class="scan-ring" id="scan-ring"></div>
+        <div class="laser-line" id="scan-laser"></div>
+        <div class="fingerprint">🖐️</div>
+    </div>
+    <div class="scan-title">Permata Protocol</div>
+    <div class="scan-subtitle">AUTHENTICATING JESSICA</div>
+    <div id="scan-hint">Tahan sidik jari buat masuk</div>
+</div>
+
+<div id="cinematic-screen">
+    <div id="cinematic-text">Nggak perlu buru-buru.<br>Ambil waktumu. Kamu aman di sini.</div>
+</div>
+
+<div id="tarot-modal" class="full-modal">
+    <div class="tarot-wrapper" onclick="flipTarot()">
+        <div class="tarot-inner" id="tarot-inner">
+            <div class="tarot-front">
+                <div style="font-size:60px; margin-bottom:15px; animation: floatUpEmoji 3s infinite alternate ease-in-out;">🃏</div>
+                <div style="color:var(--neon-pink); font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase;">Kartu Semesta</div>
+                <div style="color:var(--text-sub); font-size:11px; margin-top:10px; font-style:italic;">Ketuk kartunya untuk melihat pesan validasi semesta buat kamu hari ini...</div>
+            </div>
+            <div class="tarot-back">
+                <div style="font-size:40px; margin-bottom:15px;">🔮</div>
+                <div style="color:var(--medis-cyan); font-size:12px; font-weight:700; margin-bottom:15px; letter-spacing:1px; text-transform:uppercase;">Kata Semesta:</div>
+                <div style="color:var(--text-main); font-size:13.5px; font-style:italic; line-height:1.6; font-weight:500;" id="tarot-msg"></div>
+            </div>
+        </div>
+    </div>
+    <button class="close-btn" onclick="closeModal('tarot-modal')">Simpan Pesannya ✖</button>
+</div>
+
+<div id="brankas-modal" class="full-modal">
+    <div class="alasan-card" id="br-card" style="border-color: #8a2be2; box-shadow: 0 0 30px rgba(138, 43, 226, 0.4);">
+        <div style="font-size:40px; margin-bottom:10px;">🔒</div>
+        <div style="color:#8a2be2; font-size:12px; font-weight:700; margin-bottom:10px; letter-spacing:1px; text-transform:uppercase;">Brankas Pribadi</div>
+        <div style="color:var(--text-sub); font-size:11px; margin-bottom: 15px; font-style:italic;">Hanya tersimpan di HP ini. Kholily 100% TIDAK BISA baca tulisan ini. Tempat aman buat numpahin semuanya.</div>
+        
+        <textarea id="brankas-input" placeholder="Tulis rahasiamu di sini..." style="height: 120px;"></textarea>
+        
+        <div style="display:flex; gap:10px;">
+            <button class="btn-males" style="margin-bottom:0;" onclick="clearBrankas()">Hapus Isi</button>
+            <button class="btn-api" style="margin-top:0; background: linear-gradient(135deg, #8a2be2, #4b0082); box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);" onclick="saveBrankas()">Simpan 💾</button>
+        </div>
+    </div>
+    <button class="close-btn" onclick="closeModal('brankas-modal')">Tutup Brankas ✖</button>
+</div>
+
+<div id="kapsul-modal" class="full-modal">
+    <div class="alasan-card" id="k-card">
+        <div style="font-size:45px; margin-bottom:10px;">🎁</div>
+        <div style="color:var(--neon-pink); font-size:12px; font-weight:700; margin-bottom:10px; letter-spacing:1px; text-transform:uppercase;">Untuk Bidadariku,</div>
+        <div style="color:var(--text-main); font-size:13px; font-style:italic; line-height:1.6;" id="k-text">Memuat pesan...</div>
+    </div>
+    <button class="close-btn" onclick="closeModal('kapsul-modal')">Tutup Pesan ✖</button>
+</div>
+
+<div id="alasan-modal" class="full-modal">
+    <div class="alasan-card" id="a-card">
+        <div style="font-size:40px; margin-bottom:15px;">💭</div>
+        <div style="color:var(--text-main); font-size:14px; font-style:italic;" id="a-text">Memuat memori...</div>
+    </div>
+    <button class="close-btn" onclick="closeModal('alasan-modal')">Tutup ✖</button>
+</div>
+
+<div id="duniaku-modal" class="full-modal">
+    <div class="alasan-card" id="d-card" style="border-color: var(--medis-green); box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);">
+        <div style="font-size:40px; margin-bottom:15px;">🌍</div>
+        <div style="color:var(--medis-green); font-size:12px; font-weight:700; margin-bottom:10px; letter-spacing:1px; text-transform:uppercase;">Isi Kepala Kholily</div>
+        <div style="color:var(--text-main); font-size:13.5px; font-style:italic; line-height:1.6;" id="d-text">Memuat isi kepala...</div>
+    </div>
+    <button class="close-btn" onclick="closeModal('duniaku-modal')">Tutup ✖</button>
+</div>
+
+<div id="bakar-modal" class="full-modal">
+    <div class="alasan-card" id="b-card" style="border-color: #ff4500; box-shadow: 0 0 30px rgba(255, 69, 0, 0.4);">
+        <div style="font-size:40px; margin-bottom:10px;">🔥</div>
+        <div style="color:#ff4500; font-size:12px; font-weight:700; margin-bottom:10px; letter-spacing:1px; text-transform:uppercase;">Hancurkan Overthinking</div>
+        <div style="color:var(--text-sub); font-size:11px; margin-bottom: 15px; font-style:italic;">Ketik apa aja yang bikin kamu sedih/marah. Gak akan kekirim ke aku, ini murni buat dibuang.</div>
+        
+        <textarea id="bakar-input" placeholder="Tumpahin semuanya di sini sayang..."></textarea>
+        
+        <div id="bakar-success" style="display:none; color:var(--medis-green); font-size:13px; font-weight:600; padding:20px 0;">
+            ✨ Udah ya, bebannya udah terbang jadi abu. Kamu aman sekarang.
+        </div>
+        
+        <button class="btn-api" id="btn-bakar-action" onclick="executeBakar()">Bakar Sekarang 🔥</button>
+    </div>
+    <button class="close-btn" onclick="closeModal('bakar-modal')">Tutup ✖</button>
+</div>
+
+<div id="scratch-modal" class="full-modal">
+    <div class="alasan-card" id="s-card">
+        <div style="font-size:40px; margin-bottom:10px;">✨</div>
+        <div style="color:var(--text-main); font-size:12px; margin-bottom: 15px;">Gosok pelan-pelan ya sayang...</div>
+        <div class="scratch-container">
+            <div class="scratch-text" id="s-text">Pesan Rahasia</div>
+            <canvas id="scratch-canvas"></canvas>
+        </div>
+    </div>
+    <button class="close-btn" onclick="closeModal('scratch-modal')">Tutup ✖</button>
+</div>
+
+<div id="hug-glow"></div>
+
+<audio id="audio" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card-perspective" id="main-container">
+    <div class="card" id="main-card">
+        <div class="glare-wrapper"><div class="card-glare" id="glare"></div></div>
+        
+        <div class="card-inner">
+            
+            <div id="halaman-1">
+                <div class="med-header">
+                    <div class="med-box">
+                        <span class="med-label">Heart Rate</span>
+                        <div class="med-val heartbeat-btn" onmousedown="feelHeartbeat(event)" ontouchstart="feelHeartbeat(event)">
+                            <span class="heartbeat-hint">Sentuh Jantungku</span>
+                            💓 <span id="bpm">85</span>
+                        </div>
+                    </div>
+                    <canvas id="ekg-canvas" width="90" height="30" style="opacity: 0.8;"></canvas>
+                    <div class="med-box" style="text-align: right;">
+                        <span class="med-label">Koneksi Hati</span>
+                        <span class="med-val" style="color:var(--neon-pink); font-size:11px;">TERHUBUNG 💞</span>
+                    </div>
+                </div>
+
+                <div class="profile-section parallax-target" id="parallax-obj">
+                    <div class="img-frame" id="photo-frame" title="Ketuk 2x Tema, Tahan untuk SOS">
+                        <img src="foto1.jpg" id="target-img" class="img-jessica" onerror="this.src='https://via.placeholder.com/150'">
+                    </div>
+                    <div>
+                        <div class="greeting-text" id="dynamic-greeting">Hai, Jessica</div>
+                        <div class="care-text" id="contextual-care">Membaca suasana hati...</div>
+                    </div>
+                </div>
+                
+                <div class="battery-container parallax-target">
+                    <div class="battery-label"><span>Baterai Sosial Kamu</span><span id="bat-val">100%</span></div>
+                    <input type="range" min="0" max="100" value="100" class="battery-slider" id="soc-battery" oninput="updateBattery()">
+                </div>
+
+                <div class="quote-box">
+                    <p id="quote-text">"Gak perlu pura-pura kuat kok. Kalau lagi capek, ambil jarak aja dulu. Aku tetep di sini nungguin kamu."</p>
+                </div>
+
+                <div class="mood-row">
+                    <button class="btn-mood active" onclick="setMood('normal', this)">Tenang 🍃</button>
+                    <button class="btn-mood" onclick="setMood('anxious', this)">Cemas 😰</button>
+                    <button class="btn-mood" onclick="setMood('tired', this)">Lelah 😫</button>
+                </div>
+
+                <div id="breathe-guide">Tarik napas perlahan...</div>
+
+                <div class="grid-actions-top">
+                    <button class="btn-act btn-act-small btn-kapsul" onclick="sendCarePackage()">🎁 Kapsul</button>
+                    <button class="btn-act btn-act-small btn-alasan" onclick="openAlasan()">💭 Memori</button>
+                    <button class="btn-act btn-act-small btn-gosok" onclick="openScratch()">✨ Gosok</button>
+                </div>
+                <div class="grid-actions-mid">
+                    <button class="btn-act btn-act-small btn-surat" onclick="transmit()">💌 Surat</button>
+                    <button class="btn-act btn-act-small btn-dunia" onclick="openDuniaku()">🌍 Duniaku</button>
+                    <button class="btn-act btn-act-small btn-bakar" onclick="openBakar()">🔥 Buang</button>
+                </div>
+                <div class="grid-actions-bottom">
+                    <button class="btn-act btn-act-large btn-peluk" id="hug-btn">
+                        <div class="hug-fill" id="hug-fill"></div>
+                        <span class="hug-content" style="position:relative; z-index:2;">🤗 Tahan Peluk</span>
+                    </button>
+                </div>
+                
+                <div id="charge-bar-container">
+                    <div class="wave-case"><div id="wave-bar" class="wave-fill"></div></div>
+                </div>
+            </div>
+
+            <div id="halaman-2">
+                <div style="text-align: center;">
+                    <div class="prime-badge">FAVORITE PERSON 💖</div>
+                </div>
+                
+                <div class="scrollable-text">
+                    <span id="typewriter-text"></span>
+                    <div id="letter-content" style="opacity: 0; transition: 1s;">
+                        Hai sayang.<br><br>
+                        Aku tau kadang semuanya berisik banget. Kalau kamu lagi pengen narik diri, lakuin aja. Di sini gak ada yang maksa kamu harus selalu cerita. Aku bikin ini biar kamu tau, mau sejauh apa pun kamu ngambil jarak, aku tetep nunggu kamu pulang.<br><br>
+                        Take your time ya. Aku sayang kamu. 🏡🤍
+                    </div>
+                </div>
+                <textarea id="curhat" placeholder="Kalau mau ngetik, Kholily dengerin..."></textarea>
+                <button class="btn-males" onclick="fillLazyMessage()">🤫 Lagi capek & males ngetik...</button>
+                <a id="wa-link" href="#" target="_blank" class="btn-wa">Kirim Pesan ke Kholily 💌</a>
+                <button style="background:transparent; border:none; color:var(--text-sub); font-size:12px; cursor:pointer; width:100%; transition:0.2s;" onclick="goBackToDashboard()">← Kembali</button>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- BASIC UTILS & THEME ---
+    function initTheme() { 
+        const saved = localStorage.getItem('jessicaTheme'); 
+        document.body.setAttribute('data-theme', saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')); 
+    }
+    
+    function toggleTheme() { 
+        let current = document.body.getAttribute('data-theme');
+        let newTheme = current === 'light' ? 'dark' : 'light'; 
+        document.body.setAttribute('data-theme', newTheme); 
+        localStorage.setItem('jessicaTheme', newTheme); 
+        updateEkgColor(); 
+    }
+    
+    function showToast(msg) { 
+        const t = document.getElementById('toast-alert'); 
+        t.innerText = msg; t.classList.add('toast-show'); 
+        setTimeout(() => t.classList.remove('toast-show'), 3000); 
+    }
+
+    function spawnEmoji(e) { 
+        const h = document.createElement('div'); h.className = 'floating-emoji'; h.innerHTML = e; 
+        h.style.left = (Math.random() * 80 + 10) + 'vw'; 
+        document.body.appendChild(h); setTimeout(() => h.remove(), 4000); 
+    }
+
+    // --- CUBITAN VIRTUAL & HIBERNASI ---
+    function sendPing() {
+        showToast("Cubitan dikirim ke Kholily! 🤏");
+        const a = document.createElement('a');
+        a.href = "https://api.whatsapp.com/send?phone=6281287659764&text=%F0%9F%A4%8F";
+        a.target = "_blank";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    function goHibernasi() {
+        document.body.setAttribute('data-theme', 'dark');
+        localStorage.setItem('jessicaTheme', 'dark');
+        updateEkgColor();
+        showToast("Mode Goa diaktifkan. Take your time... ⛺");
+        setTimeout(() => {
+            const a = document.createElement('a');
+            a.href = "https://api.whatsapp.com/send?phone=6281287659764&text=Sayang%2C%20aku%20lagi%20butuh%20masuk%20goa%20(me-time)%20bentar%20ya.%20Aku%20nggak%20marah%20kok%2C%20cuma%20butuh%20waktu%20sendiri%20aja.%20Nanti%20kalau%20udah%20baikan%20aku%20kabarin.%20%E2%9B%BA%EF%B8%8F";
+            a.target = "_blank";
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        }, 1500);
+    }
+
+    // --- JURNAL BRANKAS PRIBADI ---
+    function openBrankas() {
+        document.getElementById('brankas-input').value = localStorage.getItem('jessicaBrankas') || '';
+        document.getElementById('brankas-modal').style.display = 'flex';
+        setTimeout(() => { 
+            document.getElementById('brankas-modal').style.opacity = '1'; 
+            document.getElementById('br-card').classList.add('show'); 
+        }, 20);
+    }
+
+    function saveBrankas() {
+        localStorage.setItem('jessicaBrankas', document.getElementById('brankas-input').value);
+        showToast("Tersimpan aman di HP-mu 🔒");
+    }
+
+    function clearBrankas() {
+        localStorage.removeItem('jessicaBrankas');
+        document.getElementById('brankas-input').value = '';
+        showToast("Brankas dikosongkan ✨");
+    }
+
+    // --- NEW: KARTU SEMESTA (TAROT) ---
+    let isTarotFlipped = false;
+    function openTarot() {
+        document.getElementById('tarot-modal').style.display = 'flex';
+        setTimeout(() => { document.getElementById('tarot-modal').style.opacity = '1'; }, 20);
+    }
+
+    function flipTarot() {
+        if(isTarotFlipped) return;
+        const messages = [
+            "Semesta bilang hari ini kamu cuma boleh makan enak dan rebahan. Berisiknya dunia biarin aja dulu.",
+            "Energi hari ini: Matikan HP, tarik selimut, kamu udah berjuang sangat keras.",
+            "Nggak perlu pura-pura kuat hari ini. Kalau capek, istirahat. Semesta paham kok.",
+            "Validasi semesta: Nggak apa-apa kalau hari ini kamu ngerasa males ngapa-ngapain. Kamu manusia sayang, bukan mesin.",
+            "Tarik napas panjang... Hembuskan. Kamu aman, dan segalanya bakal baik-baik aja."
+        ];
+        document.getElementById('tarot-msg').innerText = `"${messages[Math.floor(Math.random() * messages.length)]}"`;
+        document.getElementById('tarot-inner').classList.add('flipped');
+        isTarotFlipped = true;
+        
+        for(let i=0; i<6; i++) {
+            setTimeout(() => spawnEmoji('✨'), i * 150); 
+        }
+    }
+
+    // --- INTERACTIVE PARTICLE TRAIL ---
+    let lastSparkleTime = 0;
+    function handleCursorSparkle(e) {
+        const now = Date.now();
+        if(now - lastSparkleTime < 60) return; 
+        lastSparkleTime = now;
+        
+        let x, y;
+        if(e.type.includes('touch')) {
+            x = e.touches[0].clientX;
+            y = e.touches[0].clientY;
+        } else {
+            x = e.clientX;
+            y = e.clientY;
+        }
+        
+        const sp = document.createElement('div');
+        sp.className = 'cursor-sparkle';
+        sp.innerText = '✨';
+        sp.style.left = x + 'px';
+        sp.style.top = y + 'px';
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 1000);
+    }
+    document.addEventListener('mousemove', handleCursorSparkle);
+    document.addEventListener('touchmove', handleCursorSparkle, {passive: true});
+
+    // --- SYSTEM MUSIC (1 LAGU LOOPING) ---
+    const audioEl = document.getElementById('audio');
+    
+    function toggleMusic() { 
+        let s = document.getElementById('m-status'); 
+        let icon = document.getElementById('m-icon');
+        
+        if (audioEl.paused) { 
+            audioEl.play(); 
+            s.innerText = "Playing..."; 
+            icon.innerText = "⏸️"; 
+            showToast("Memutar: Monokrom - Tulus"); 
+        } else { 
+            audioEl.pause(); 
+            s.innerText = "Tap to play"; 
+            icon.innerText = "🎵"; 
+        } 
+    }
+
+    // --- AUTO SLIDESHOW FOTO PROFIL ---
+    let curP = 1; 
+    function changePhoto() { 
+        let img = document.getElementById('target-img'); 
+        img.style.opacity = 0; 
+        setTimeout(() => { 
+            curP = curP === 1 ? 2 : 1; 
+            img.src = `foto${curP}.jpg`; 
+            img.style.opacity = 1; 
+        }, 500); 
+    }
+
+    // --- BIOMETRIC SCANNER ---
+    function startScan(e) { 
+        if(e) e.preventDefault(); 
+        document.getElementById('scan-ring').style.opacity = '1'; 
+        document.getElementById('scan-laser').style.opacity = '1';
+        const hint = document.getElementById('scan-hint');
+        
+        let val = 0; 
+        let timer = setInterval(() => { 
+            val += 2; 
+            document.getElementById('scan-prog').style.transform = `scale(${val/100})`;
+            
+            if(val === 85) hint.innerText = "Cocok 100% 💖";
+
+            if(val >= 100) { 
+                clearInterval(timer); 
+                document.getElementById('lock-screen').style.opacity = '0'; 
+                setTimeout(() => {
+                    document.getElementById('lock-screen').style.display = 'none'; 
+                    const cineScreen = document.getElementById('cinematic-screen');
+                    const cineText = document.getElementById('cinematic-text');
+                    cineScreen.style.display = 'flex';
+                    setTimeout(() => { cineScreen.style.opacity = '1'; cineText.style.opacity = '1'; cineText.style.transform = 'translateY(0)'; }, 50);
+                    
+                    setTimeout(() => {
+                        cineScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            cineScreen.style.display = 'none';
+                            const mainCont = document.getElementById('main-container');
+                            mainCont.style.display = 'block';
+                            setTimeout(() => mainCont.style.opacity = '1', 50);
+                        }, 1000);
+                    }, 3000);
+                }, 500); 
+            }
+        }, 25);
+        
+        window.stopScan = () => { 
+            clearInterval(timer); 
+            document.getElementById('scan-prog').style.transform = `scale(0)`; 
+            document.getElementById('scan-ring').style.opacity = '0'; 
+            document.getElementById('scan-laser').style.opacity = '0'; 
+            hint.innerText = "Tahan sidik jari buat masuk"; 
+        };
+    }
+    
+    const fpBtn = document.getElementById('fp-btn');
+    fpBtn.addEventListener('mousedown', startScan); 
+    fpBtn.addEventListener('touchstart', startScan); 
+    window.addEventListener('mouseup', () => { if(window.stopScan) window.stopScan(); }); 
+    window.addEventListener('touchend', () => { if(window.stopScan) window.stopScan(); });
+
+    // --- 3D TILT WITH GLARE ---
+    const card = document.getElementById('main-card');
+    const glare = document.getElementById('glare');
+    
+    function handleTilt(x, y) {
+        let xAxis = (window.innerWidth / 2 - x) / 35; 
+        let yAxis = (window.innerHeight / 2 - y) / 35; 
+        card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        
+        let glareX = (x / window.innerWidth) * 100;
+        let glareY = (y / window.innerHeight) * 100;
+        glare.style.opacity = '1';
+        glare.style.transform = `translate(-50%, -50%) translate(${glareX}%, ${glareY}%)`;
+    }
+    
+    document.addEventListener('mousemove', (e) => handleTilt(e.pageX, e.pageY));
+    document.addEventListener('touchmove', (e) => handleTilt(e.touches[0].pageX, e.touches[0].pageY));
+    
+    const resetTilt = () => { 
+        card.style.transform = `rotateY(0deg) rotateX(0deg)`; 
+        glare.style.opacity = '0'; 
+    };
+    document.addEventListener('mouseleave', resetTilt);
+    document.addEventListener('touchend', resetTilt);
+
+    // --- DYNAMIC GREETING & SOCIAL BATTERY ---
+    let isBatteryManual = false; 
+    window.isNightOwl = false;
+
+    function updateGreeting() { 
+        if(isBatteryManual) return; 
+        
+        const h = new Date().getHours(); 
+        let g = h < 11 ? "Pagi" : h < 15 ? "Siang" : h < 18 ? "Sore" : "Malam"; 
+        document.getElementById('dynamic-greeting').innerText = `Hai, Jessica`; 
+        
+        let careText = "";
+        if(h >= 5 && h < 11) careText = "Pagi cantiknya Kholily. Pelan-pelan aja ngejalanin hari ini ya. ✨";
+        else if(h >= 11 && h < 15) careText = "Jangan lupa minum air yang banyak. Semangat! 💧";
+        else if(h >= 15 && h < 19) careText = "Sore sayang. Udah boleh kok naruh bebanmu hari ini. 🌅";
+        else if(h >= 19 && h < 24) careText = "Udah malem nih. Berhenti mikirin yang berat-berat ya. 🌙";
+        else careText = "Belum tidur? Gak apa-apa butuh waktu sendiri, tapi jangan kemaleman. 🥺";
+        
+        document.getElementById('contextual-care').innerText = careText;
+
+        // Night Owl Logic
+        window.isNightOwl = (h >= 1 && h <= 4);
+        const hugBtnContent = document.querySelector('.hug-content');
+        const hugBtn = document.getElementById('hug-btn');
+        if (hugBtnContent && hugBtn) {
+            if (window.isNightOwl) {
+                hugBtnContent.innerHTML = "🌙 Elus Kepala";
+                hugBtn.style.background = "linear-gradient(135deg, #4b0082, #0000ff)";
+            } else {
+                hugBtnContent.innerHTML = "🤗 Tahan Peluk";
+                hugBtn.style.background = "linear-gradient(135deg, var(--neon-pink), #ff4081)";
+            }
+        }
+    }
+
+    function updateBattery() {
+        isBatteryManual = true;
+        let val = document.getElementById('soc-battery').value;
+        document.getElementById('bat-val').innerText = val + '%';
+        let careText = document.getElementById('contextual-care');
+        
+        if(val < 30) {
+            careText.innerText = "Baterai menipis. Istirahatlah, gak usah mikirin siapa-siapa dulu. 🤍";
+            document.body.classList.add('low-battery');
+        } else {
+            isBatteryManual = false; 
+            updateGreeting(); 
+            document.body.classList.remove('low-battery');
+        }
+    }
+
+    let ekgSpeed = 1.5; 
+    const ctx = document.getElementById('ekg-canvas').getContext('2d'); 
+    let xOff = 0; let ekgC = '#00f2ff';
+    function updateEkgColor() { 
+        const t = document.createElement('div'); t.style.color = 'var(--ekg-color)'; 
+        document.body.appendChild(t); ekgC = getComputedStyle(t).color; document.body.removeChild(t); 
+    }
+    function drawEKG() { 
+        ctx.clearRect(0,0,100,35); ctx.beginPath(); ctx.strokeStyle = ekgC; ctx.lineWidth = 1.8; ctx.moveTo(0, 15);
+        for(let i=0; i<100; i++) { 
+            let y = 15; let c = (i + Math.floor(xOff)) % 50; 
+            if(c === 5) y -= 10; else if(c === 9) y += 12; else if(c === 12) y -= 5; 
+            ctx.lineTo(i, y); 
+        }
+        ctx.stroke(); xOff += ekgSpeed; requestAnimationFrame(drawEKG);
+    }
+    function feelHeartbeat(e) { 
+        if(e) e.preventDefault();
+        showToast("Lagi ngerasain detak jantung Kholily... 💓"); 
+        document.getElementById('bpm').style.transform = 'scale(1.2)';
+        setTimeout(() => document.getElementById('bpm').style.transform = 'scale(1)', 150);
+    }
+
+    // --- BREATHING SYNC (MOOD CEMAS) ---
+    let breatheTimeout;
+    function cycleBreathing() {
+        const bg = document.getElementById('breathe-guide');
+        if(!bg || bg.style.display === 'none') return;
+        
+        bg.innerText = "Tarik napas perlahan... ✨";
+        bg.style.transform = "scale(1.1)";
+        bg.style.transition = "transform 4s ease-out, opacity 4s ease-out";
+        bg.style.opacity = "1";
+        
+        breatheTimeout = setTimeout(() => {
+            if(bg.style.display === 'none') return;
+            bg.innerText = "Hembuskan pelan-pelan... 🍃";
+            bg.style.transform = "scale(0.95)";
+            bg.style.transition = "transform 6s ease-in-out, opacity 6s ease-in-out";
+            bg.style.opacity = "0.5";
+            
+            breatheTimeout = setTimeout(cycleBreathing, 6000);
+        }, 4000);
+    }
+
+    function setMood(m, btn) { 
+        document.querySelectorAll('.btn-mood').forEach(x => x.classList.remove('active')); 
+        btn.classList.add('active'); 
+        const q = document.getElementById('quote-text'); 
+        const bpm = document.getElementById('bpm');
+        
+        document.body.classList.remove('mood-anxious', 'mood-tired');
+        clearTimeout(breatheTimeout);
+        document.getElementById('breathe-guide').style.display = 'none';
+
+        if(m === 'normal') { 
+            q.innerText = "Alhamdulillah kalau lagi tenang. Nikmatin harimu ya sayang."; 
+            bpm.innerText = "85"; ekgSpeed = 1.5; 
+        } else if(m === 'anxious') { 
+            document.body.classList.add('mood-anxious');
+            q.innerText = "Gak ada yang neken kamu kok. Ikutin tempo napas di bawah ini ya..."; 
+            bpm.innerText = "115"; ekgSpeed = 3.5; 
+            document.getElementById('breathe-guide').style.display = 'block';
+            cycleBreathing();
+        } else { 
+            document.body.classList.add('mood-tired');
+            q.innerText = "Lagi capek banget ya? Gak apa-apa menjauh bentar. Istirahat gih."; 
+            bpm.innerText = "65"; ekgSpeed = 0.8; 
+        }
+    }
+
+    // --- KAPSUL WAKTU POPUP ---
+    function sendCarePackage() { 
+        const msgs = [
+            "Nggak ada yang lebih menenangkan selain tahu kalau kamu ada di hidupku. Jangan lupa napas ya sayang.",
+            "Kamu udah berjuang keras banget hari ini. Aku bener-bener bangga sama kamu, Jessica.",
+            "Dunia di luar mungkin berisik dan bikin capek, tapi di sini kamu selalu aman. Istirahat ya.",
+            "Jangan lupa untuk berterima kasih sama dirimu sendiri hari ini ya. You did great.",
+            "Aku mungkin nggak bisa selalu ada di sebelahmu secara fisik, tapi hatiku selalu nemenin kamu. 🤍"
+        ];
+        document.getElementById('k-text').innerText = `"${msgs[Math.floor(Math.random() * msgs.length)]}"`;
+        document.getElementById('kapsul-modal').style.display = 'flex';
+        setTimeout(() => { 
+            document.getElementById('kapsul-modal').style.opacity = '1'; 
+            document.getElementById('k-card').classList.add('show'); 
+        }, 20);
+
+        const ems = ['❤️', '🥰', '😘', '🫂', '🫰', '🫶', '🥹', '✨'];
+        for(let i=0; i<5; i++) {
+            setTimeout(() => spawnEmoji(ems[Math.floor(Math.random()*ems.length)]), i * 300); 
+        }
+    }
+
+    // --- ALASAN ---
+    function openAlasan() { 
+        const alasan = [
+            "Aku suka kamu yang mandiri.", 
+            "Sama kamu tuh, diem aja kerasa nyaman.", 
+            "Aku salut caramu nyelesaiin masalah.", 
+            "Karena kamu berharga dengan caramu sendiri."
+        ]; 
+        document.getElementById('a-text').innerText = `"${alasan[Math.floor(Math.random() * alasan.length)]}"`; 
+        document.getElementById('alasan-modal').style.display = 'flex'; 
+        setTimeout(() => { document.getElementById('alasan-modal').style.opacity = '1'; document.getElementById('a-card').classList.add('show'); }, 20); 
+    }
+
+    // --- DUNIA KHOLILY ---
+    function openDuniaku() { 
+        const cerita = [
+            "Hari ini aku lagi pusing ngulik komponen robot buat lomba KRTI, tapi keinget kamu jadi semangat lagi sedikit. ✨",
+            "Tadi pagi aku nyempetin lari pakai 910 Haze Tempo. Udara pagi bikin tenang, semoga harimu juga setenang itu ya. 🏃‍♂️💨",
+            "Lagi mantau chart trading XAU/USD yang naik turun mulu, nggak seindah ngeliatin foto kamu sih. 📈",
+            "Tugas laporan teknik elektro emang bikin puyeng, tapi aku tetep nyisihin waktu buat mikirin kamu kok. ⚡",
+            "Sesibuk apapun urusanku hari ini, kamu dan kenyamananmu tetep jadi prioritas utamaku. 🏡🤍"
+        ]; 
+        document.getElementById('d-text').innerText = `"${cerita[Math.floor(Math.random() * cerita.length)]}"`; 
+        document.getElementById('duniaku-modal').style.display = 'flex'; 
+        setTimeout(() => { document.getElementById('duniaku-modal').style.opacity = '1'; document.getElementById('d-card').classList.add('show'); }, 20); 
+    }
+
+    // --- BAKAR BEBAN ---
+    function openBakar() {
+        document.getElementById('bakar-input').value = '';
+        document.getElementById('bakar-input').style.display = 'block';
+        document.getElementById('btn-bakar-action').style.display = 'block';
+        document.getElementById('bakar-success').style.display = 'none';
+        document.getElementById('bakar-input').classList.remove('burn-effect');
+
+        document.getElementById('bakar-modal').style.display = 'flex';
+        setTimeout(() => { 
+            document.getElementById('bakar-modal').style.opacity = '1'; 
+            document.getElementById('b-card').classList.add('show'); 
+        }, 20);
+    }
+
+    function executeBakar() {
+        const input = document.getElementById('bakar-input');
+        if(!input.value.trim()) return showToast("Ketik dulu apa yang lagi ngebebanin kamu sayang...");
+        
+        input.classList.add('burn-effect');
+        
+        for(let i=0; i<10; i++) {
+            setTimeout(() => spawnEmoji('🔥'), i * 150);
+        }
+        
+        setTimeout(() => {
+            input.style.display = 'none';
+            document.getElementById('btn-bakar-action').style.display = 'none';
+            document.getElementById('bakar-success').style.display = 'block';
+        }, 2300);
+    }
+
+    // --- KERTAS GOSOK ---
+    const sCanvas = document.getElementById('scratch-canvas');
+    const sCtx = sCanvas.getContext('2d');
+    let isDrawing = false;
+
+    function initScratchCard() {
+        sCanvas.width = sCanvas.parentElement.offsetWidth;
+        sCanvas.height = sCanvas.parentElement.offsetHeight;
+        sCtx.globalCompositeOperation = 'source-over';
+        sCtx.fillStyle = '#64748b'; 
+        sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+        
+        sCtx.font = "bold 13px Poppins";
+        sCtx.fillStyle = "#ffffff";
+        sCtx.textAlign = "center";
+        sCtx.fillText("✨ Gosok di sini ✨", sCanvas.width/2, sCanvas.height/2);
+
+        sCtx.globalCompositeOperation = 'destination-out';
+    }
+
+    function scratch(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const rect = sCanvas.getBoundingClientRect();
+        let x, y;
+        if(e.type.includes('touch')){
+            x = e.touches[0].clientX - rect.left;
+            y = e.touches[0].clientY - rect.top;
+        } else {
+            x = e.clientX - rect.left;
+            y = e.clientY - rect.top;
+        }
+        sCtx.beginPath();
+        sCtx.arc(x, y, 20, 0, Math.PI * 2); 
+        sCtx.fill();
+    }
+
+    sCanvas.addEventListener('mousedown', () => isDrawing = true);
+    sCanvas.addEventListener('mousemove', scratch);
+    window.addEventListener('mouseup', () => isDrawing = false);
+    sCanvas.addEventListener('touchstart', () => isDrawing = true);
+    sCanvas.addEventListener('touchmove', scratch, {passive: false});
+    window.addEventListener('touchend', () => isDrawing = false);
+
+    function openScratch() {
+        const msgs = [
+            "You did well today. ✨",
+            "Nggak apa-apa istirahat. 🤍",
+            "Aku sayang banget sama kamu. 🌌",
+            "Hati aku selalu buat kamu. 🫂"
+        ];
+        document.getElementById('s-text').innerText = msgs[Math.floor(Math.random() * msgs.length)];
+        document.getElementById('scratch-modal').style.display = 'flex';
+        setTimeout(() => {
+            document.getElementById('scratch-modal').style.opacity = '1';
+            document.getElementById('s-card').classList.add('show');
+            initScratchCard();
+        }, 20);
+    }
+
+    function closeModal(id) { 
+        const m = document.getElementById(id); m.style.opacity = '0'; 
+        setTimeout(() => {
+            m.style.display = 'none';
+            if(id === 'tarot-modal') {
+                document.getElementById('tarot-inner').classList.remove('flipped');
+                isTarotFlipped = false;
+            }
+        }, 300); 
+        
+        if(id === 'alasan-modal') document.getElementById('a-card').classList.remove('show'); 
+        if(id === 'scratch-modal') document.getElementById('s-card').classList.remove('show');
+        if(id === 'kapsul-modal') document.getElementById('k-card').classList.remove('show');
+        if(id === 'duniaku-modal') document.getElementById('d-card').classList.remove('show');
+        if(id === 'bakar-modal') document.getElementById('b-card').classList.remove('show');
+        if(id === 'brankas-modal') document.getElementById('br-card').classList.remove('show');
+    }
+
+    // --- HOLD TO CHARGE HUG ---
+    let hugTimer;
+    let hugProgress = 0;
+    
+    function startHug(e) {
+        if(e) e.preventDefault();
+        hugProgress = 0;
+        document.getElementById('hug-glow').style.opacity = '1';
+        
+        hugTimer = setInterval(() => {
+            hugProgress += 2.5; 
+            document.getElementById('hug-fill').style.height = hugProgress + '%';
+
+            if(hugProgress >= 100) {
+                clearInterval(hugTimer);
+                triggerHugExplosion();
+            }
+        }, 30);
+    }
+    
+    function stopHug(e) {
+        if(e) e.preventDefault();
+        clearInterval(hugTimer);
+        document.getElementById('hug-fill').style.height = '0%';
+        document.getElementById('hug-glow').style.opacity = '0';
+        
+        if (hugProgress > 0 && hugProgress < 100) {
+            if(window.isNightOwl) {
+                showToast("Tidur gih, udah malem... 🌙");
+            } else {
+                showToast("Peluk bentar aja ya... 🤗");
+                spawnEmoji('🫂');
+            }
+        }
+    }
+    
+    function triggerHugExplosion() {
+        document.getElementById('hug-fill').style.height = '0%';
+        document.getElementById('hug-glow').style.opacity = '0';
+
+        if (window.isNightOwl) {
+            showToast("Kholily elus kepalanya dari jauh ya. Tidur yuk sayang... 🌙🤍");
+            document.body.classList.add('low-battery');
+            setTimeout(() => { 
+                document.body.classList.remove('low-battery'); 
+                updateBattery(); 
+            }, 6000);
+        } else {
+            showToast("SAYANG BANGET SAMA JESSICA!!! 🫂💖");
+            const emojis = ['💖', '🫂', '😍', '🥰', '✨'];
+            for(let i=0; i<60; i++) {
+                const em = document.createElement('div');
+                em.className = 'emoji-explosion';
+                em.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                em.style.left = '50vw'; em.style.top = '50vh';
+
+                const tx = (Math.random() - 0.5) * 200 + 'vw';
+                const ty = (Math.random() - 0.5) * 200 + 'vh';
+                const rot = Math.random() * 360 + 'deg';
+
+                em.style.setProperty('--tx', tx);
+                em.style.setProperty('--ty', ty);
+                em.style.setProperty('--rot', rot);
+
+                document.body.appendChild(em);
+                setTimeout(() => em.remove(), 2000); 
+            }
+        }
+    }
+
+    const hBtn = document.getElementById('hug-btn');
+    hBtn.addEventListener('mousedown', startHug); 
+    hBtn.addEventListener('touchstart', startHug, {passive: false}); 
+    window.addEventListener('mouseup', () => { clearInterval(hugTimer); document.getElementById('hug-fill').style.height = '0%'; document.getElementById('hug-glow').style.opacity = '0'; });
+    window.addEventListener('touchend', () => { clearInterval(hugTimer); document.getElementById('hug-fill').style.height = '0%'; document.getElementById('hug-glow').style.opacity = '0'; });
+
+    // --- DOUBLE TAP THEME & LONG PRESS SOS ---
+    let taps = 0; let tapTimer; let pressTimer;
+    const photoFrame = document.getElementById('photo-frame');
+    
+    photoFrame.addEventListener('click', () => { 
+        taps++; 
+        if(taps === 1) {
+            tapTimer = setTimeout(() => { taps = 0; }, 300); 
+        } else if(taps === 2) { 
+            clearTimeout(tapTimer);
+            let current = document.body.getAttribute('data-theme');
+            let newTheme = current === 'light' ? 'dark' : 'light'; 
+            document.body.setAttribute('data-theme', newTheme); 
+            localStorage.setItem('jessicaTheme', newTheme); 
+            updateEkgColor(); 
+            taps = 0; 
+        } 
+    });
+
+    const triggerSOS = () => {
+        showToast("🚨 SOS Terkirim...");
+        const a = document.createElement('a');
+        a.href = "https://api.whatsapp.com/send?phone=6281287659764&text=Sayang%2C%20aku%20lagi%20butuh%20ruang%20sebentar%20yaa...%20%F0%9F%A5%BA";
+        a.target = "_blank";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    };
+
+    photoFrame.addEventListener('touchstart', () => { pressTimer = setTimeout(triggerSOS, 1500); });
+    photoFrame.addEventListener('touchend', () => { clearTimeout(pressTimer); });
+    photoFrame.addEventListener('mousedown', () => { pressTimer = setTimeout(triggerSOS, 1500); });
+    photoFrame.addEventListener('mouseup', () => { clearTimeout(pressTimer); });
+    photoFrame.addEventListener('mouseleave', () => { clearTimeout(pressTimer); });
+
+    // --- BACA SURAT ---
+    function transmit() { 
+        let en = 0; 
+        const barContainer = document.getElementById('charge-bar-container');
+        barContainer.style.opacity = 1; 
+        barContainer.style.height = '14px';
+        
+        let chargeInt = setInterval(() => { 
+            en += 20; 
+            document.getElementById('wave-bar').style.width = en + '%';
+            
+            if(en >= 100) { 
+                clearInterval(chargeInt); 
+                document.getElementById('halaman-1').classList.add('fade-out'); 
+                
+                setTimeout(() => { 
+                    document.getElementById('halaman-1').style.display = 'none'; 
+                    document.getElementById('halaman-2').classList.add('active'); 
+                    
+                    const t = "Akses Diterima. ✨\nHai sayang, Jessica. ❤️"; 
+                    let idx = 0; 
+                    document.getElementById('typewriter-text').innerHTML = ''; 
+                    
+                    let tw = setInterval(() => { 
+                        if(idx < t.length) { 
+                            document.getElementById('typewriter-text').innerHTML += t[idx] === '\n' ? '<br>' : t[idx]; 
+                            idx++; 
+                        } else { 
+                            clearInterval(tw); 
+                            document.getElementById('letter-content').style.opacity = 1; 
+                        } 
+                    }, 50); 
+                }, 400); 
+            } 
+        }, 50);
+    }
+
+    function goBackToDashboard() { 
+        document.getElementById('halaman-2').classList.remove('active'); 
+        setTimeout(() => { 
+            document.getElementById('halaman-1').style.display = 'block'; 
+            document.getElementById('charge-bar-container').style.opacity = 0; 
+            document.getElementById('charge-bar-container').style.height = '0'; 
+            document.getElementById('wave-bar').style.width = '0%'; 
+            setTimeout(() => { 
+                document.getElementById('halaman-1').classList.remove('fade-out'); 
+            }, 50); 
+        }, 400); 
+    }
+
+    // --- WA LINK & LAZY MESSAGE ---
+    const waLink = document.getElementById('wa-link');
+    const curhatInput = document.getElementById('curhat');
+    
+    function updateWALink() {
+        const text = curhatInput.value || "Hai Kholily, makasih ya udah selalu ngertiin aku 🤍";
+        waLink.href = `https://api.whatsapp.com/send?phone=6281287659764&text=${encodeURIComponent(text)}`;
+    }
+    
+    function fillLazyMessage() {
+        curhatInput.value = "Hai sayang. Aku lagi capek banget hari ini dan males ngetik panjang lebar. Cuma mau ngabarin aja. Temenin aku dalam diam ya. 🤍";
+        updateWALink();
+        showToast("Pesan otomatis diisi ✨");
+    }
+
+    curhatInput.addEventListener('input', updateWALink);
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => { 
+        initTheme(); 
+        updateGreeting(); 
+        updateEkgColor(); 
+        drawEKG(); 
+        updateWALink();
+        
+        setInterval(changePhoto, 5000);
+        setInterval(updateGreeting, 60000);
+    });
+
+</script>
+</body>
+</html>
